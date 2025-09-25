@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# InvoiceGen – Professional Invoice Generator
 
-## Getting Started
+InvoiceGen is a web application that allows users to upload Excel files and generate professional invoices instantly. The app provides a clean SaaS-style interface, displays invoice details, and allows downloading the invoice as a PDF.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Upload Excel file containing invoice data.
+- Automatically generate a professional invoice.
+- Display client information, invoice items, and total amounts.
+- Download invoice as PDF.
+- Clean, modern SaaS-style UI with responsive design.
+
+---
+
+## Tech Stack
+
+- **Frontend:** React.js
+- **Backend:** (Optional: you can integrate Node.js/Express or FastAPI if needed)
+- **PDF Generation:** `jsPDF` or `html2pdf.js` (used in the current frontend demo)
+- **Styling:** Inline CSS with professional SaaS layout (can be converted to Tailwind or CSS modules)
+- **Excel Parsing:** `xlsx` npm library
+
+---
+
+## Folder Structure
+
+```
+InvoiceGen/
+├─ public/
+│  └─ index.html
+├─ src/
+│  ├─ components/
+│  │  └─ InvoiceTable.jsx
+│  ├─ App.jsx
+│  ├─ index.js
+│  └─ styles.css
+├─ package.json
+└─ README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Setup Instructions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Follow these steps to get the project running locally:
 
-## Learn More
+### 1. Clone the Repository
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+git clone https://github.com/rahulkpr2510/InvoiceGen.git
+cd InvoiceGen
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Install Dependencies
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+npm install
+```
 
-## Deploy on Vercel
+This will install all required packages such as React, xlsx, and jsPDF.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. Run the Application
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+npm start
+```
+
+This will start the React development server. Open http://localhost:3000 to view the app in your browser.
+
+## Usage
+
+    1.	Upload Excel File: Click the “Upload Excel File” button on the homepage and select your Excel file.
+    2.	View Invoice: The app will automatically parse the Excel data and display a professional invoice.
+    3.	Download PDF: Click “Download PDF” to export the invoice for sharing or printing.
+
+## Excel File Format
+
+Your Excel file should contain the following columns:
+
+```
+Column Name	Description
+Client Name	Name of the client
+Email	Client email
+Address	Client address
+Description	Description of the invoice item
+Quantity	Number of items
+Unit Price	Price per unit
+```
+
+The app calculates Total = Quantity × Unit Price automatically.
+
+## Customization
+
+    •	Styling: You can replace inline styles with Tailwind CSS or SCSS for better maintainability.
+    •	Backend Integration: Currently frontend-only. You can integrate Node.js/Express or FastAPI to fetch invoices from a database or save them server-side.
+    •	PDF Library: Currently using jsPDF/html2pdf.js. You can switch to any library like pdfmake for more complex invoice layouts.
+
+## License
+
+This project is licensed under the MIT License.
+
+## Author
+
+Rahul Kapoor – Full-Stack Developer
